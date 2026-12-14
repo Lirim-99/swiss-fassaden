@@ -1,0 +1,7 @@
+# Only the website and its source go into the repository; the raw photo folders stay local.
+/*
+!/website/
+!/website-src/
+!/.github/
+!/.gitignore
+!/README.md
