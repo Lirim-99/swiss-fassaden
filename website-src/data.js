@@ -203,7 +203,7 @@ exports.story = {
       'Jetzt eröffne ich auch in Belgrad. Ich möchte, dass dieselbe Qualität, dieselben Systeme und dieselbe Arbeitsweise, die meine Kunden in der Schweiz kennen, auch den Menschen in Serbien zur Verfügung stehen.',
     ],
   },
-  quote: { sr: 'Fasada je ono što svi vide. Zato je radim kao da je moja kuća.', de: 'Die Fassade ist das, was alle sehen. Darum mache ich sie, als wäre es mein eigenes Haus.' },
+  quote: { sr: '„Fasada je prvi utisak o objektu. Kvalitet je utisak koji ostaje zauvek.“', de: '«Die Fassade ist der erste Eindruck eines Gebäudes. Qualität ist der Eindruck, der für immer bleibt.»' },
   timeline: {
     sr: [['Makedonija', 'Rođen i odrastao u Makedoniji'], ['16 godina', 'Odlazak u Švajcarsku'], ['20 godina', 'Prve fasade'], ['19 godina', 'Sopstvena firma u Švajcarskoj'], ['2026', 'Swiss Fassade d.o.o. u Beogradu']],
     de: [['Mazedonien', 'Geboren und aufgewachsen in Mazedonien'], ['16 Jahre', 'Umzug in die Schweiz'], ['20 Jahre', 'Die ersten Fassaden'], ['19 Jahre', 'Eigene Firma in der Schweiz'], ['2026', 'Swiss Fassade d.o.o. in Belgrad']],

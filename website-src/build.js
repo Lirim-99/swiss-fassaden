@@ -121,7 +121,7 @@ const storyBlock = lang => {
     <div class="story-side"><figure class="portrait"><img src="/img/team/midhad-muhovic.jpg" width="640" height="640" alt="${ST.founder}, ${ST.role[lang]}" loading="lazy"><figcaption><b>${ST.founder}</b>${ST.role[lang]}</figcaption></figure>
       <ol class="timeline">${ST.timeline[lang].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
     <div><h2>${ST.title[lang]}</h2>${ST.paras[lang].map(p => `<p class="lead">${p}</p>`).join('')}
-      <blockquote>“${ST.quote[lang]}”<cite>— ${ST.founder}, ${ST.role[lang]}</cite></blockquote></div>
+      <blockquote>${ST.quote[lang]}<cite>— ${ST.founder}, ${ST.role[lang]}</cite></blockquote></div>
   </div>
 </div></section>`;
 };
