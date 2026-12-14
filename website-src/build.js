@@ -90,7 +90,7 @@ ${body}
 
 // ---------- reusable blocks ----------
 const refCard = (p, lang) => `<a class="ref" href="${D.refRoute(p.slug, lang)}" data-cat="${p.cat}">
-  <div class="ph">${img(p.slug + '/' + p.cover, tx(p.title, lang) + ' – ' + tx(p.place, lang))}</div>
+  <div class="ph">${img(p.slug + '/' + p.cover, tx(p.title, lang) + ', ' + tx(p.place, lang))}</div>
   <div class="meta"><h3>${esc(tx(p.title, lang))}</h3><span class="tag">${esc(tx(p.place, lang))}</span></div></a>`;
 const stepsBlock = lang => `<ol class="steps">${steps[lang].map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
 const faqBlock = lang => `<div class="faq">${faq[lang].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
@@ -98,7 +98,7 @@ const faqLd = lang => ({ '@context': 'https://schema.org', '@type': 'FAQPage', m
 const cta = lang => {
   const t = lang === 'sr'
     ? ['Planirate novu fasadu?', 'Pošaljite nam par fotografija i dobićete besplatnu, neobavezujuću ponudu.']
-    : ['Planen Sie eine neue Fassade?', 'Senden Sie uns ein paar Fotos — Sie erhalten eine kostenlose, unverbindliche Offerte.'];
+    : ['Planen Sie eine neue Fassade?', 'Senden Sie uns ein paar Fotos. Sie erhalten eine kostenlose, unverbindliche Offerte.'];
   return `<section class="tight"><div class="wrap"><div class="cta"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><a class="btn" href="${R.contact[lang]}#ponuda">${UI[lang].quote} →</a></div></div></section>`;
 };
 const refNote = lang => lang === 'sr'
@@ -108,7 +108,7 @@ const twoCountries = lang => {
   const sr = lang === 'sr';
   return `<section class="alt"><div class="wrap two">
   <div><div class="eyebrow">${sr ? 'Švajcarska · Srbija' : 'Schweiz · Serbien'}</div><h2>${sr ? 'Švajcarski standard, <em>sada i u Srbiji.</em>' : 'Schweizer Qualität, <em>neu auch in Serbien.</em>'}</h2></div>
-  <div><p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH već 19 godina izvodi fasade u Švajcarskoj — svi objekti u našim referencama nalaze se tamo, u kantonima Zürich i St. Gallen.' : 'Die Swiss Fassaden Systeme GmbH führt seit 19 Jahren Fassadenarbeiten in der Schweiz aus — alle Objekte in unseren Referenzen stehen dort, in den Kantonen Zürich und St. Gallen.'}</p>
+  <div><p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH već 19 godina izvodi fasade u Švajcarskoj. Svi objekti u našim referencama nalaze se tamo, u kantonima Zürich i St. Gallen.' : 'Die Swiss Fassaden Systeme GmbH führt seit 19 Jahren Fassadenarbeiten in der Schweiz aus. Alle Objekte in unseren Referenzen stehen dort, in den Kantonen Zürich und St. Gallen.'}</p>
   <p class="lead">${sr ? 'U septembru 2026. osnovali smo firmu Swiss Fassade d.o.o. sa sedištem u Beogradu (Dunavski kej 48). Isti tim, isti sistemi i isti švajcarski standard kvaliteta sada nudimo i klijentima u Srbiji.' : 'Im September 2026 haben wir die Swiss Fassade d.o.o. mit Sitz in Belgrad (Dunavski kej 48) gegründet. Mit demselben Team, denselben Systemen und demselben Qualitätsanspruch sind wir nun auch für Kunden in Serbien da.'}</p>
   <ul class="ticks"><li>${sr ? 'Reference: objekti u Švajcarskoj' : 'Referenzen: Objekte in der Schweiz'}</li><li>${sr ? 'Srbija: Swiss Fassade d.o.o. Beograd, MB 22335235' : 'Serbien: Swiss Fassade d.o.o. Belgrad, MB 22335235'}</li><li>${sr ? 'Švajcarska: Swiss Fassaden Systeme GmbH' : 'Schweiz: Swiss Fassaden Systeme GmbH'}</li><li>${sr ? 'Radimo u obe zemlje' : 'Tätig in beiden Ländern'}</li></ul></div>
 </div></section>`;
@@ -121,7 +121,7 @@ const storyBlock = lang => {
     <div class="story-side"><figure class="portrait"><img src="/img/team/midhad-muhovic.jpg" width="640" height="640" alt="${ST.founder}, ${ST.role[lang]}" loading="lazy"><figcaption><b>${ST.founder}</b>${ST.role[lang]}</figcaption></figure>
       <ol class="timeline">${ST.timeline[lang].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
     <div><h2>${ST.title[lang]}</h2>${ST.paras[lang].map(p => `<p class="lead">${p}</p>`).join('')}
-      <blockquote>${ST.quote[lang]}<cite>— ${ST.founder}, ${ST.role[lang]}</cite></blockquote></div>
+      <blockquote>${ST.quote[lang]}<cite>${ST.founder}, ${ST.role[lang]}</cite></blockquote></div>
   </div>
 </div></section>`;
 };
@@ -129,7 +129,7 @@ const storyTeaser = lang => {
   const sr = lang === 'sr';
   return `<section class="tight"><div class="wrap"><div class="teaser">
   <div><div class="eyebrow">${sr ? 'Naša priča' : 'Unsere Geschichte'}</div><div class="who"><img src="/img/team/midhad-muhovic.jpg" width="72" height="72" alt="${ST.founder}" loading="lazy"><span><b>${ST.founder}</b>${ST.role[lang]}</span></div><h2>${ST.title[lang]}</h2>
-  <p class="lead">${sr ? 'Sa 16 godina iz Makedonije u Švajcarsku, sa 20 prve fasade, 19 godina sopstvena firma — a sada i Beograd.' : 'Mit 16 von Mazedonien in die Schweiz, mit 20 die ersten Fassaden, seit 19 Jahren die eigene Firma — und jetzt auch Belgrad.'}</p>
+  <p class="lead">${sr ? 'Sa 16 godina iz Makedonije u Švajcarsku, sa 20 prve fasade, 19 godina sopstvena firma, a sada i Beograd.' : 'Mit 16 von Mazedonien in die Schweiz, mit 20 die ersten Fassaden, seit 19 Jahren die eigene Firma und jetzt auch Belgrad.'}</p>
   <a class="btn" href="${R.about[lang]}#${sr ? 'prica' : 'geschichte'}">${sr ? 'Pročitajte priču' : 'Geschichte lesen'} →</a></div>
   <ol class="timeline">${ST.timeline[lang].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
 </div></div></section>`;
@@ -146,15 +146,15 @@ for (const lang of LANGS) {
 
   // HOME
   add({ lang, key: 'home', path: R.home[lang], jsonld: [bizLd, bizLdRS],
-    title: sr ? 'Swiss Fassaden – fasade, termoizolacija i malterski radovi | Švajcarska i Srbija' : 'Swiss Fassaden – Fassaden, Aussenwärmedämmung & Verputz in Zürich und St. Gallen',
+    title: sr ? 'Swiss Fassaden | fasade, termoizolacija i malterski radovi | Švajcarska i Srbija' : 'Swiss Fassaden | Fassaden, Aussenwärmedämmung & Verputz | Schweiz und Serbien',
     desc: sr ? 'Swiss Fassaden Systeme GmbH: kompakt fasade, termoizolacija, fasadni malteri i sanacija fasada. Radimo u Švajcarskoj i Srbiji, kancelarija u Beogradu. Besplatna ponuda.' : 'Swiss Fassaden Systeme GmbH: Kompaktfassaden, Aussenwärmedämmung, Fassadenputz und Fassadensanierung in den Kantonen Zürich und St. Gallen. Kostenlose Offerte.',
     body: `
 <section class="hero"><div class="wrap grid">
   <div>
     <div class="eyebrow">${u.tagline}</div>
     <h1>${sr ? 'Fasade koje <em>traju.</em>' : 'Fassaden, die <em>bleiben.</em>'}</h1>
-    <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH izvodi kompakt fasade, termoizolaciju i malterske radove za novogradnju i renoviranje — od porodičnih kuća do stambenih zgrada i škola.' : 'Die Swiss Fassaden Systeme GmbH realisiert Kompaktfassaden, Aussenwärmedämmungen und Verputzarbeiten im Neubau und in der Sanierung — vom Einfamilienhaus bis zum Mehrfamilienhaus und Schulhaus.'}</p>
-    <p class="lead">${sr ? 'Jedan tim, jasna ponuda i čisto gradilište — od prvog pregleda do gotove fasade.' : 'Ein Team, eine klare Offerte und eine saubere Baustelle — von der ersten Besichtigung bis zur fertigen Fassade.'}</p>
+    <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH izvodi kompakt fasade, termoizolaciju i malterske radove za novogradnju i renoviranje, od porodičnih kuća do stambenih zgrada i škola.' : 'Die Swiss Fassaden Systeme GmbH realisiert Kompaktfassaden, Aussenwärmedämmungen und Verputzarbeiten im Neubau und in der Sanierung, vom Einfamilienhaus bis zum Mehrfamilienhaus und Schulhaus.'}</p>
+    <p class="lead">${sr ? 'Jedan tim, jasna ponuda i čisto gradilište, od prvog pregleda do gotove fasade.' : 'Ein Team, eine klare Offerte und eine saubere Baustelle, von der ersten Besichtigung bis zur fertigen Fassade.'}</p>
     <div class="actions"><a class="btn red" href="${R.contact[lang]}#ponuda">${u.quote} →</a><a class="btn ghost" href="${R.refs[lang]}">${u.nav.refs}</a></div>
   </div>
   <div class="collage">${img('rueti/3', sr ? 'Gotova fasada stambene zgrade u Rütiju' : 'Fertige Fassade Mehrfamilienhaus Rüti', { eager: true })}${img('birmensdorf/4', sr ? 'Novogradnja u Birmensdorfu' : 'Neubau Birmensdorf', { eager: true })}${img('rapperswil-jona/3', sr ? 'Novogradnja u Rapperswil-Joni' : 'Neubau Rapperswil-Jona', { eager: true })}</div>
@@ -169,7 +169,7 @@ for (const lang of LANGS) {
 
 <section class="alt"><div class="wrap">
   <div class="eyebrow">${u.nav.services}</div>
-  <div class="two" style="margin-bottom:44px"><h2>${sr ? 'Sve za vašu fasadu. <em>Iz jedne ruke.</em>' : 'Alles für Ihre Fassade. <em>Aus einer Hand.</em>'}</h2><p class="lead">${sr ? 'Od izolacionog sistema i armirajućeg sloja do završnog maltera i boje — planiramo i izvodimo ceo omotač objekta.' : 'Vom Dämmsystem über die Armierung bis zu Deckputz und Farbe — wir planen und realisieren die ganze Gebäudehülle.'}</p></div>
+  <div class="two" style="margin-bottom:44px"><h2>${sr ? 'Sve za vašu fasadu. <em>Iz jedne ruke.</em>' : 'Alles für Ihre Fassade. <em>Aus einer Hand.</em>'}</h2><p class="lead">${sr ? 'Od izolacionog sistema i armirajućeg sloja do završnog maltera i boje: planiramo i izvodimo ceo omotač objekta.' : 'Vom Dämmsystem über die Armierung bis zu Deckputz und Farbe: Wir planen und realisieren die ganze Gebäudehülle.'}</p></div>
   <div class="cards">${S.map((s, i) => `<a class="card" href="${R.services[lang]}#${s.id}" style="text-decoration:none">${img(s.img, tx(s.title, lang))}<div class="in"><div class="num">0${i + 1}</div><h3>${esc(tx(s.title, lang))}</h3><p>${esc(tx(s.short, lang))}</p></div></a>`).join('')}</div>
 </div></section>
 
@@ -195,13 +195,13 @@ ${cta(lang)}` });
 
   // SERVICES
   add({ lang, key: 'services', path: R.services[lang],
-    title: sr ? 'Usluge – kompakt fasade, termoizolacija, malteri | Swiss Fassaden' : 'Leistungen – Kompaktfassade, Wärmedämmung, Fassadenputz | Swiss Fassaden',
+    title: sr ? 'Usluge | kompakt fasade, termoizolacija, malteri | Swiss Fassaden' : 'Leistungen | Kompaktfassade, Wärmedämmung, Fassadenputz | Swiss Fassaden',
     desc: sr ? 'Kompakt fasade i termoizolacija, fasadni malteri, sanacija fasada, fasade za novogradnju, gipsarski radovi i farbanje fasada.' : 'Kompaktfassaden und Aussenwärmedämmung, Fassadenputz, Fassadensanierung, Fassaden im Neubau, Gipserarbeiten und Fassadenanstrich.',
     body: `
 <section class="pagehero"><div class="wrap">
   <div class="eyebrow">${u.nav.services}</div>
   <h1>${sr ? 'Naše <em>usluge.</em>' : 'Unsere <em>Leistungen.</em>'}</h1>
-  <p class="lead">${sr ? 'Specijalizovani smo za fasade — za novogradnju i za renoviranje. Svaki projekat počinje pregledom na licu mesta i jasnom ponudom.' : 'Wir sind auf Fassaden spezialisiert — im Neubau und in der Sanierung. Jedes Projekt beginnt mit einer Besichtigung vor Ort und einer klaren Offerte.'}</p>
+  <p class="lead">${sr ? 'Specijalizovani smo za fasade, za novogradnju i za renoviranje. Svaki projekat počinje pregledom na licu mesta i jasnom ponudom.' : 'Wir sind auf Fassaden spezialisiert, im Neubau und in der Sanierung. Jedes Projekt beginnt mit einer Besichtigung vor Ort und einer klaren Offerte.'}</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
 ${S.map((s, i) => `<div class="svc" id="${s.id}"><div class="pic">${img(s.img, tx(s.title, lang))}</div><div><div class="num" style="color:var(--red);font-weight:600;letter-spacing:.12em;font-size:13px">0${i + 1}</div><h2 style="font-size:clamp(28px,3vw,40px)">${esc(tx(s.title, lang))}</h2><p class="lead">${esc(tx(s.long, lang))}</p><ul>${tx(s.items, lang).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}
@@ -212,13 +212,13 @@ ${cta(lang)}` });
   // REFERENCES
   const cats = [...new Set(P.map(p => p.cat))];
   add({ lang, key: 'refs', path: R.refs[lang],
-    title: sr ? 'Reference – naši fasadni projekti | Swiss Fassaden' : 'Referenzen – unsere Fassadenprojekte | Swiss Fassaden',
+    title: sr ? 'Reference | naši fasadni projekti | Swiss Fassaden' : 'Referenzen | unsere Fassadenprojekte | Swiss Fassaden',
     desc: sr ? 'Fasadni projekti Swiss Fassaden u Bülachu, Rapperswil-Joni, Herrlibergu, Dübendorfu, Birmensdorfu, Rütiju i drugim mestima.' : 'Fassadenprojekte von Swiss Fassaden in Bülach, Rapperswil-Jona, Herrliberg, Dübendorf, Birmensdorf, Rüti und weiteren Orten.',
     body: `
 <section class="pagehero"><div class="wrap">
   <div class="eyebrow">${u.nav.refs}</div>
   <h1>${sr ? 'Naše <em>reference.</em>' : 'Unsere <em>Referenzen.</em>'}</h1>
-  <p class="lead">${sr ? 'Novogradnje, renoviranja i javni objekti — pogledajte fotografije sa naših gradilišta.' : 'Neubauten, Umbauten und öffentliche Bauten — Bilder direkt von unseren Baustellen.'}</p>
+  <p class="lead">${sr ? 'Novogradnje, renoviranja i javni objekti: pogledajte fotografije sa naših gradilišta.' : 'Neubauten, Umbauten und öffentliche Bauten: Bilder direkt von unseren Baustellen.'}</p>
   ${refNote(lang)}
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -233,7 +233,7 @@ ${cta(lang)}` });
     const t = tx(p.title, lang), place = tx(p.place, lang);
     add({ lang, key: 'refs', path: D.refRoute(p.slug, lang), alt: D.refRoute(p.slug, sr ? 'de' : 'sr'),
       title: `${t} | ${sr ? 'Reference' : 'Referenzen'} Swiss Fassaden`,
-      desc: `${t} – ${tx(p.work, lang)}. ${tx(p.text, lang)}`.slice(0, 158),
+      desc: `${t}: ${tx(p.work, lang)}. ${tx(p.text, lang)}`.slice(0, 158),
       body: `
 <section class="pagehero"><div class="wrap">
   <a class="backlink" href="${R.refs[lang]}">${u.back}</a>
@@ -243,7 +243,7 @@ ${cta(lang)}` });
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="facts"><div><span>${u.place}</span><b>${esc(place)}</b></div><div><span>${u.country}</span><b>${sr ? 'Švajcarska' : 'Schweiz'}</b></div><div><span>${u.type}</span><b>${esc(tx(p.type, lang))}</b></div><div><span>${u.work}</span><b>${esc(tx(p.work, lang))}</b></div></div>
-  <div class="gallery">${p.imgs.map((n, k) => `<a href="/img/${p.dir}/${n}.jpg">${img(p.slug + '/' + n, `${t} – ${sr ? 'fotografija' : 'Foto'} ${k + 1}`, { eager: k < 2 })}</a>`).join('')}</div>
+  <div class="gallery">${p.imgs.map((n, k) => `<a href="/img/${p.dir}/${n}.jpg">${img(p.slug + '/' + n, `${t}, ${sr ? 'fotografija' : 'Foto'} ${k + 1}`, { eager: k < 2 })}</a>`).join('')}</div>
   <div class="next"><a href="${D.refRoute(prev.slug, lang)}">${u.prev}<br><small style="font-weight:400;color:var(--muted)">${esc(tx(prev.title, lang))}</small></a><a href="${D.refRoute(next.slug, lang)}" style="text-align:right">${u.next}<br><small style="font-weight:400;color:var(--muted)">${esc(tx(next.title, lang))}</small></a></div>
 </div></section>
 ${cta(lang)}` });
@@ -251,7 +251,7 @@ ${cta(lang)}` });
 
   // ABOUT
   add({ lang, key: 'about', path: R.about[lang], jsonld: faqLd(lang),
-    title: sr ? 'O nama – Swiss Fassaden Systeme GmbH' : 'Über uns – Swiss Fassaden Systeme GmbH',
+    title: sr ? 'O nama | Swiss Fassaden Systeme GmbH' : 'Über uns | Swiss Fassaden Systeme GmbH',
     desc: sr ? 'Swiss Fassaden Systeme GmbH je specijalizovana firma za fasade, termoizolaciju i malterske radove u Švajcarskoj i Srbiji, sa kancelarijom u Beogradu.' : 'Die Swiss Fassaden Systeme GmbH ist Ihr Fachbetrieb für Fassaden, Aussenwärmedämmung und Verputzarbeiten in den Kantonen Zürich und St. Gallen.',
     body: `
 <section class="hero"><div class="wrap grid">
@@ -259,7 +259,7 @@ ${cta(lang)}` });
     <div class="eyebrow">${u.nav.about}</div>
     <h1>${sr ? 'Stručnjaci za <em>fasade.</em>' : 'Spezialisten für <em>Fassaden.</em>'}</h1>
     <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH je švajcarska firma specijalizovana za fasade, termoizolaciju i malterske radove. Radimo za privatne vlasnike, investitore, arhitekte i generalne izvođače u Švajcarskoj i u Srbiji, gde imamo kancelariju u Beogradu.' : 'Die Swiss Fassaden Systeme GmbH ist ein Schweizer Fachbetrieb für Fassaden, Aussenwärmedämmung und Verputzarbeiten. Wir arbeiten für Privatpersonen, Bauherren, Architekten und Generalunternehmer in der Schweiz und in Serbien, mit einem Büro in Belgrad.'}</p>
-    <p class="lead">${sr ? 'Naš cilj je jednostavan: fasada koja izgleda odlično, štedi energiju i traje decenijama — uz jasnu komunikaciju i čisto gradilište.' : 'Unser Ziel ist einfach: eine Fassade, die gut aussieht, Energie spart und Jahrzehnte hält — mit klarer Kommunikation und einer sauberen Baustelle.'}</p>
+    <p class="lead">${sr ? 'Naš cilj je jednostavan: fasada koja izgleda odlično, štedi energiju i traje decenijama, uz jasnu komunikaciju i čisto gradilište.' : 'Unser Ziel ist einfach: eine Fassade, die gut aussieht, Energie spart und Jahrzehnte hält, mit klarer Kommunikation und einer sauberen Baustelle.'}</p>
     <div class="actions"><a class="btn red" href="${R.contact[lang]}">${u.fContact} →</a><a class="btn ghost" href="tel:${C.phoneHref}">${u.call} ${C.phone}</a></div>
   </div>
   <div class="collage">${img('herrliberg/1', sr ? 'Škola u Herrlibergu' : 'Schulhaus Herrliberg', { eager: true })}${img('einfamilienhaus/6', sr ? 'Porodična kuća' : 'Einfamilienhaus', { eager: true })}${img('weitere-objekte/9', sr ? 'Stambeni objekat' : 'Wohnbau', { eager: true })}</div>
@@ -268,7 +268,7 @@ ${cta(lang)}` });
 ${storyBlock(lang)}
 ${twoCountries(lang)}
 <section class="alt"><div class="wrap two">
-  <div><div class="eyebrow">${sr ? 'Naš pristup' : 'Unser Ansatz'}</div><h2>${sr ? 'Kvalitet se vidi <em>u detaljima.</em>' : 'Qualität zeigt sich <em>im Detail.</em>'}</h2><p class="lead">${sr ? 'Fasada je ono što svi vide — zato radimo pažljivo na svakom spoju, ivici i prelazu.' : 'Die Fassade ist das, was alle sehen — darum arbeiten wir sorgfältig an jedem Anschluss, jeder Kante und jedem Übergang.'}</p></div>
+  <div><div class="eyebrow">${sr ? 'Naš pristup' : 'Unser Ansatz'}</div><h2>${sr ? 'Kvalitet se vidi <em>u detaljima.</em>' : 'Qualität zeigt sich <em>im Detail.</em>'}</h2><p class="lead">${sr ? 'Fasada je ono što svi vide. Zato radimo pažljivo na svakom spoju, ivici i prelazu.' : 'Die Fassade ist das, was alle sehen. Darum arbeiten wir sorgfältig an jedem Anschluss, jeder Kante und jedem Übergang.'}</p></div>
   <ul class="ticks">${(sr ? ['Otvorena i jasna komunikacija', 'Pregled na licu mesta pre ponude', 'Transparentni troškovi i rokovi', 'Kvalitetni, provereni sistemi i materijali', 'Uredno i čisto gradilište', 'Poštovanje vašeg doma i imovine', 'Zajednički pregled na kraju radova']
     : ['Offene und klare Kommunikation', 'Besichtigung vor Ort vor jeder Offerte', 'Transparente Kosten und Termine', 'Bewährte Systeme und Materialien', 'Saubere und ordentliche Baustelle', 'Respekt vor Ihrem Zuhause und Eigentum', 'Gemeinsame Abnahme am Schluss']).map(x => `<li>${x}</li>`).join('')}</ul>
 </div></section>
@@ -277,7 +277,7 @@ ${twoCountries(lang)}
 
 <section><div class="wrap two">
   <div><div class="eyebrow">${sr ? 'Gde radimo' : 'Wo wir arbeiten'}</div><h2>${sr ? 'Švajcarska <em>i Srbija.</em>' : 'Schweiz <em>und Serbien.</em>'}</h2><p class="lead">${sr ? 'Kancelarija u Beogradu, gradilišta u obe zemlje. Neka od mesta u Švajcarskoj u kojima smo radili:' : 'Büro in Belgrad, Baustellen in beiden Ländern. Einige Orte in der Schweiz, an denen wir gearbeitet haben:'}</p>
-  <div class="values">${['Bülach', 'Dübendorf', 'Birmensdorf', 'Rüti', 'Herrliberg', 'Rapperswil-Jona'].map(x => `<span>${x}</span>`).join('')}<span style="border-color:var(--red)">${sr ? 'Beograd — kancelarija' : 'Belgrad — Büro'}</span></div></div>
+  <div class="values">${['Bülach', 'Dübendorf', 'Birmensdorf', 'Rüti', 'Herrliberg', 'Rapperswil-Jona'].map(x => `<span>${x}</span>`).join('')}<span style="border-color:var(--red)">${sr ? 'Beograd, kancelarija' : 'Belgrad, Büro'}</span></div></div>
   <div><div class="eyebrow">${sr ? 'Naše vrednosti' : 'Unsere Werte'}</div><h2>${sr ? 'Na šta možete <em>računati.</em>' : 'Worauf Sie <em>zählen können.</em>'}</h2>
   <div class="values">${(sr ? ['Kvalitet', 'Pouzdanost', 'Poštenje', 'Preciznost', 'Čistoća'] : ['Qualität', 'Zuverlässigkeit', 'Ehrlichkeit', 'Präzision', 'Sauberkeit']).map(x => `<span>${x}</span>`).join('')}</div></div>
 </div></section>
@@ -298,7 +298,7 @@ ${cta(lang)}` });
 <section class="pagehero"><div class="wrap">
   <div class="eyebrow">${u.nav.contact}</div>
   <h1>${sr ? 'Hajde da razgovaramo o <em>vašoj fasadi.</em>' : 'Sprechen wir über <em>Ihre Fassade.</em>'}</h1>
-  <p class="lead">${sr ? 'Pozovite nas, pošaljite poruku na WhatsApp ili popunite formular — javljamo se što pre i dogovaramo besplatan pregled.' : 'Rufen Sie uns an, schreiben Sie per WhatsApp oder füllen Sie das Formular aus — wir melden uns rasch und vereinbaren eine kostenlose Besichtigung.'}</p>
+  <p class="lead">${sr ? 'Pozovite nas, pošaljite poruku na WhatsApp ili popunite formular. Javljamo se što pre i dogovaramo besplatan pregled.' : 'Rufen Sie uns an, schreiben Sie per WhatsApp oder füllen Sie das Formular aus. Wir melden uns rasch und vereinbaren eine kostenlose Besichtigung.'}</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap contact">
   <div>
@@ -306,7 +306,7 @@ ${cta(lang)}` });
     <div class="cbox"><span>WhatsApp</span><a href="https://wa.me/${C.wa}?text=${encodeURIComponent(u.waMsg)}">${sr ? 'Pošaljite poruku' : 'Nachricht senden'} →</a></div>
     <div class="cbox"><span>E-mail</span><a href="mailto:${C.email}">${C.email}</a></div>
     <div class="cbox"><span>${sr ? 'Područje rada' : 'Einsatzgebiet'}</span><b>${u.area}</b></div>
-    <div class="cbox"><span>${sr ? 'Srbija – sedište' : 'Serbien – Sitz'}</span><b>${RS.short}</b><br>${RS.street}, ${RS.zip} ${RS.city}</div>
+    <div class="cbox"><span>${sr ? 'Srbija, sedište' : 'Serbien, Sitz'}</span><b>${RS.short}</b><br>${RS.street}, ${RS.zip} ${RS.city}</div>
     <div class="cbox"><span>${sr ? 'Švajcarska' : 'Schweiz'}</span><b>${C.name}</b><br>${C.address}</div>
   </div>
   <form class="quote" id="ponuda" data-to="${C.email}" data-subject="${sr ? 'Zahtev za ponudu' : 'Offertanfrage'}">
@@ -336,7 +336,7 @@ ${cta(lang)}` });
   <p><b>${RS.name}</b><br>${RS.street}, ${RS.zip} ${RS.city}, ${sr ? 'Srbija' : 'Serbien'}<br>${sr ? 'Pravna forma: društvo sa ograničenom odgovornošću' : 'Rechtsform: Gesellschaft mit beschränkter Haftung (d.o.o.)'}<br>${sr ? 'Matični broj' : 'Registernummer (MB)'}: ${RS.mb}<br>PIB${sr ? '' : ' (Steuernummer)'}: ${RS.pib}<br>${sr ? 'Pretežna delatnost' : 'Haupttätigkeit'}: ${tx(RS.activity, lang)}<br>${sr ? 'Registar: Agencija za privredne registre (APR), Beograd' : 'Register: Agentur für Wirtschaftsregister (APR), Belgrad'}<br>${sr ? 'Direktor' : 'Geschäftsführer'}: ${RS.director}</p>
   <h2>${sr ? 'Zaštita podataka' : 'Datenschutz'}</h2>
   <p>${sr ? 'Ovaj sajt ne koristi kolačiće za praćenje, analitiku ni oglašavanje. Podaci koje nam pošaljete telefonom, WhatsApp-om, e-mailom ili preko formulara koriste se isključivo za obradu vašeg upita i ne prosleđuju se trećim licima.' : 'Diese Website verwendet keine Cookies für Tracking, Analyse oder Werbung. Daten, die Sie uns per Telefon, WhatsApp, E-Mail oder über das Formular übermitteln, verwenden wir ausschliesslich zur Bearbeitung Ihrer Anfrage und geben sie nicht an Dritte weiter.'}</p>
-  <p>${sr ? 'Formular za ponudu ne šalje podatke na server — on otvara vaš e-mail program, a poruku šaljete vi. Ako nam pišete preko WhatsApp-a, važe pravila o privatnosti tog servisa.' : 'Das Offertformular überträgt keine Daten an einen Server — es öffnet Ihr E-Mail-Programm, und Sie senden die Nachricht selbst. Wenn Sie uns per WhatsApp schreiben, gelten die Datenschutzbestimmungen dieses Dienstes.'}</p>
+  <p>${sr ? 'Formular za ponudu ne šalje podatke na server. On otvara vaš e-mail program, a poruku šaljete vi. Ako nam pišete preko WhatsApp-a, važe pravila o privatnosti tog servisa.' : 'Das Offertformular überträgt keine Daten an einen Server. Es öffnet Ihr E-Mail-Programm, und Sie senden die Nachricht selbst. Wenn Sie uns per WhatsApp schreiben, gelten die Datenschutzbestimmungen dieses Dienstes.'}</p>
   <p>${sr ? 'Imate pravo da zatražite informaciju, ispravku ili brisanje svojih podataka. Javite nam se na' : 'Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten gemäss dem Schweizer Datenschutzgesetz (DSG). Kontaktieren Sie uns unter'} <a href="mailto:${C.email}">${C.email}</a>.</p>
   <h2>${sr ? 'Fotografije' : 'Bildnachweis'}</h2>
   <p>${sr ? 'Sve fotografije prikazuju objekte na kojima je radila' : 'Alle Bilder zeigen Objekte, an denen die'} ${C.name}${sr ? '.' : ' gearbeitet hat.'}</p>
