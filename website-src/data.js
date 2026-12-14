@@ -209,3 +209,34 @@ exports.story = {
     de: [['Mazedonien', 'Geboren und aufgewachsen in Mazedonien'], ['16 Jahre', 'Umzug in die Schweiz'], ['20 Jahre', 'Die ersten Fassaden'], ['19 Jahre', 'Eigene Firma in der Schweiz'], ['2026', 'Swiss Fassade d.o.o. in Belgrad']],
   },
 };
+
+// Before / after pairs: photo numbers of the same project (website/img/<dir>/<n>.jpg)
+exports.beforeAfter = [
+  { slug: 'neubau-wohnhaus', before: 6, after: 1 },
+  { slug: 'einfamilienhaus', before: 4, after: 9 },
+  { slug: 'buelach', before: 6, after: 3 },
+];
+
+// Layers of a compact facade (ETICS), from the wall outwards. Used by the 3D scroll animation.
+exports.layers = [
+  { id: 'zid', name: { sr: 'Zid', de: 'Mauerwerk' },
+    text: { sr: 'Nosivi zid objekta. Prvo proveravamo i čistimo podlogu.', de: 'Das tragende Mauerwerk. Zuerst prüfen und reinigen wir den Untergrund.' } },
+  { id: 'lepak', name: { sr: 'Lepak', de: 'Klebemörtel' },
+    text: { sr: 'Lepak za izolacione ploče, nanet po obodu i u tačkama ili po celoj površini.', de: 'Klebemörtel für die Dämmplatten, im Wulst-Punkt-Verfahren oder vollflächig.' } },
+  { id: 'izolacija', name: { sr: 'Izolacija i tiple', de: 'Dämmplatte und Dübel' },
+    text: { sr: 'EPS, mineralna vuna ili drvena vlakna. Ploče se dodatno pričvršćuju tiplovima.', de: 'EPS, Mineralwolle oder Holzfaser. Die Platten werden zusätzlich verdübelt.' } },
+  { id: 'armatura', name: { sr: 'Armirajući malter', de: 'Armierungsmörtel' },
+    text: { sr: 'Prvi sloj maltera preko izolacije, u koji se utiskuje mrežica.', de: 'Die erste Mörtelschicht auf der Dämmung, in die das Gewebe eingebettet wird.' } },
+  { id: 'mrezica', name: { sr: 'Armirajuća mrežica', de: 'Armierungsgewebe' },
+    text: { sr: 'Staklena mrežica sprečava pukotine i daje fasadi čvrstinu.', de: 'Das Glasfasergewebe verhindert Risse und gibt der Fassade Festigkeit.' } },
+  { id: 'zavrsni', name: { sr: 'Završni malter i boja', de: 'Deckputz und Farbe' },
+    text: { sr: 'Vidljivi sloj: struktura, boja i zaštita od kiše i sunca.', de: 'Die sichtbare Schicht: Struktur, Farbe und Schutz vor Regen und Sonne.' } },
+];
+
+// Switch the special effects on (true) or off (false), then rebuild.
+exports.features = {
+  layers: true,          // 3D anatomy of a compact facade (home + services)
+  cinematicHero: false,  // photo inside the headline + full-screen photo with "19"
+  beforeAfter: false,    // before / after slider (home + 3 project pages)
+  reveal: false,         // cards fade in while scrolling
+};

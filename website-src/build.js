@@ -2,12 +2,14 @@
 const fs = require('fs'), path = require('path');
 const D = require('./data');
 const { company: C, companyRS: RS, story: ST, routes: R, ui: UI, projects: P, services: S, steps, faq } = D;
+const FX = D.features || {};
 const OUT = path.join(__dirname, '..', 'website');
 // Hosting: SITE_URL = public address, BASE = sub-folder (e.g. "/swiss-fassaden" on GitHub Pages, "" on an own domain)
 const BASE = (process.env.BASE || '').replace(/\/$/, '');
 if (process.env.SITE_URL) C.domain = process.env.SITE_URL.replace(/\/$/, '') + BASE;
 const rebase = html => !BASE ? html : html
-  .replace(/(href|src|content)="\/(?!\/)/g, '$1="' + BASE + '/')
+  .replace(/(href|src|content|data-before|data-after)="\/(?!\/)/g, '$1="' + BASE + '/')
+  .replace(/url\(\/(?!\/)/g, 'url(' + BASE + '/')
   .replace(/srcset="([^"]+)"/g, (m, v) => 'srcset="' + v.replace(/(^|, )\//g, '$1' + BASE + '/') + '"');
 const manifest = JSON.parse(fs.readFileSync(path.join(OUT, 'img', 'manifest.json'), 'utf8').replace(/^﻿/, ''));
 const LANGS = ['sr', 'de'];
@@ -57,7 +59,7 @@ function layout({ lang, key, alt, title, desc, body, path: p, jsonld }) {
 <link rel="stylesheet" href="/assets/site.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
-<body>
+<body${FX.reveal ? ' data-reveal' : ''}>
 <div class="topbar"><div class="wrap">
   <div class="links"><a href="tel:${C.phoneHref}">✆ ${C.phone}</a><span>·</span><a href="${waLink}">WhatsApp</a><span>·</span><a href="mailto:${C.email}">${C.email}</a></div>
   <span class="pill">${u.area}</span>
@@ -134,6 +136,89 @@ const storyTeaser = lang => {
   <ol class="timeline">${ST.timeline[lang].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
 </div></div></section>`;
 };
+// ---------- "wow" blocks ----------
+// 4. Cinematic hero: photo inside the headline, then a photo that opens to full screen while scrolling
+const cineHero = lang => {
+  const sr = lang === 'sr', u = UI[lang];
+  return `<section class="cine">
+  <div class="wrap cine-head">
+    <div class="eyebrow">${u.tagline}</div>
+    <h1 class="cine-title"><span class="phtext">${sr ? 'Fasade' : 'Fassaden,'}</span> ${sr ? 'koje <em>traju.</em>' : 'die <em>bleiben.</em>'}</h1>
+    <div class="cine-row">
+      <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH izvodi kompakt fasade, termoizolaciju i malterske radove za novogradnju i renoviranje, od porodičnih kuća do stambenih zgrada i škola.' : 'Die Swiss Fassaden Systeme GmbH realisiert Kompaktfassaden, Aussenwärmedämmungen und Verputzarbeiten im Neubau und in der Sanierung, vom Einfamilienhaus bis zum Mehrfamilienhaus und Schulhaus.'}</p>
+      <div class="actions"><a class="btn red" href="${R.contact[lang]}#ponuda">${u.quote} →</a><a class="btn ghost" href="${R.refs[lang]}">${u.nav.refs}</a></div>
+    </div>
+  </div>
+  <div class="cine-stage" data-scroll>
+    <div class="cine-sticky">
+      <div class="cine-frame"><img src="/img/rueti/3.jpg" width="1600" height="1200" alt="${sr ? 'Gotova fasada stambene zgrade u Rütiju' : 'Fertige Fassade Mehrfamilienhaus Rüti'}" fetchpriority="high"></div>
+      <div class="cine-cap">
+        <span class="eyebrow">${sr ? 'Švajcarski standard' : 'Schweizer Qualität'}</span>
+        <b><span data-count="19">19</span></b>
+        <p>${sr ? 'godina fasada u Švajcarskoj.<br>Sada i u Srbiji.' : 'Jahre Fassaden in der Schweiz.<br>Jetzt auch in Serbien.'}</p>
+      </div>
+      <div class="cine-hint" aria-hidden="true">${sr ? 'Skrolujte' : 'Scrollen'}<span></span></div>
+    </div>
+  </div>
+</section>`;
+};
+
+// Previous home hero (used while features.cinematicHero is off)
+const classicHero = lang => {
+  const sr = lang === 'sr', u = UI[lang];
+  return `<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">${u.tagline}</div>
+    <h1>${sr ? 'Fasade koje <em>traju.</em>' : 'Fassaden, die <em>bleiben.</em>'}</h1>
+    <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH izvodi kompakt fasade, termoizolaciju i malterske radove za novogradnju i renoviranje, od porodičnih kuća do stambenih zgrada i škola.' : 'Die Swiss Fassaden Systeme GmbH realisiert Kompaktfassaden, Aussenwärmedämmungen und Verputzarbeiten im Neubau und in der Sanierung, vom Einfamilienhaus bis zum Mehrfamilienhaus und Schulhaus.'}</p>
+    <p class="lead">${sr ? 'Jedan tim, jasna ponuda i čisto gradilište, od prvog pregleda do gotove fasade.' : 'Ein Team, eine klare Offerte und eine saubere Baustelle, von der ersten Besichtigung bis zur fertigen Fassade.'}</p>
+    <div class="actions"><a class="btn red" href="${R.contact[lang]}#ponuda">${u.quote} →</a><a class="btn ghost" href="${R.refs[lang]}">${u.nav.refs}</a></div>
+  </div>
+  <div class="collage">${img('rueti/3', sr ? 'Gotova fasada stambene zgrade u Rütiju' : 'Fertige Fassade Mehrfamilienhaus Rüti', { eager: true })}${img('birmensdorf/4', sr ? 'Novogradnja u Birmensdorfu' : 'Neubau Birmensdorf', { eager: true })}${img('rapperswil-jona/3', sr ? 'Novogradnja u Rapperswil-Joni' : 'Neubau Rapperswil-Jona', { eager: true })}</div>
+</div></section>`;
+};
+
+// 1. Facade layers that separate in 3D while scrolling
+const layersBlock = lang => {
+  const sr = lang === 'sr', L = D.layers;
+  return `<section class="layers" data-scroll data-layers="${L.length}"><div class="layers-sticky"><div class="wrap layers-grid">
+  <div class="layers-text">
+    <div class="eyebrow">${sr ? 'Kako nastaje fasada' : 'So entsteht eine Fassade'}</div>
+    <h2>${sr ? 'Anatomija <em>kompakt fasade.</em>' : 'Aufbau einer <em>Kompaktfassade.</em>'}</h2>
+    <p class="lead">${sr ? 'Skrolujte i pogledajte od čega se sastoji fasada koju ugrađujemo, sloj po sloj.' : 'Scrollen Sie und sehen Sie Schicht für Schicht, woraus unsere Fassade besteht.'}</p>
+    <ol class="layer-list">${L.map((l, i) => `<li data-i="${i}"><b><span>0${i + 1}</span>${esc(tx(l.name, lang))}</b><p>${esc(tx(l.text, lang))}</p></li>`).join('')}</ol>
+  </div>
+  <div class="layers-scene" aria-hidden="true"><div class="stack">${L.map((l, i) => `<div class="layer l-${l.id}" style="--i:${i}"></div>`).join('')}</div></div>
+</div></div></section>`;
+};
+
+// 2. Before / after slider (all pairs with tabs, or one project's pair)
+const baBlock = (lang, only) => {
+  const sr = lang === 'sr', u = UI[lang];
+  const pairs = D.beforeAfter.filter(b => !only || b.slug === only);
+  const src = (b, n) => `/img/${bySlug[b.slug].dir}/${n}.jpg`;
+  const first = pairs[0], ft = tx(bySlug[first.slug].title, lang);
+  const lb = sr ? ['Pre', 'Posle'] : ['Vorher', 'Nachher'];
+  const slider = `<div class="ba" style="--x:50%">
+    <img class="ba-after" src="${src(first, first.after)}" alt="${esc(ft)}, ${lb[1].toLowerCase()}" width="1200" height="1600" loading="lazy">
+    <img class="ba-before" src="${src(first, first.before)}" alt="${esc(ft)}, ${lb[0].toLowerCase()}" width="1200" height="1600" loading="lazy">
+    <span class="ba-tag l">${lb[0]}</span><span class="ba-tag r">${lb[1]}</span>
+    <span class="ba-handle" aria-hidden="true"><i>‹ ›</i></span>
+    <input type="range" min="0" max="100" value="50" aria-label="${sr ? 'Pomerite da uporedite pre i posle' : 'Verschieben, um vorher und nachher zu vergleichen'}">
+  </div>`;
+  if (only) return `<div class="ba-wrap single">${slider}<p class="ba-note">${sr ? 'Prevucite liniju da uporedite objekat tokom radova i gotovu fasadu.' : 'Ziehen Sie die Linie, um das Objekt während der Arbeiten mit der fertigen Fassade zu vergleichen.'}</p></div>`;
+  return `<section class="alt"><div class="wrap ba-grid">
+  <div>
+    <div class="eyebrow">${sr ? 'Pre i posle' : 'Vorher und nachher'}</div>
+    <h2>${sr ? 'Od skele do <em>gotove fasade.</em>' : 'Vom Gerüst zur <em>fertigen Fassade.</em>'}</h2>
+    <p class="lead">${sr ? 'Prevucite liniju i uporedite objekat tokom radova i gotovu fasadu.' : 'Ziehen Sie die Linie und vergleichen Sie das Objekt während der Arbeiten mit der fertigen Fassade.'}</p>
+    <div class="ba-tabs" role="tablist">${pairs.map((b, i) => { const t = tx(bySlug[b.slug].title, lang); return `<button role="tab" aria-selected="${i === 0}" data-before="${src(b, b.before)}" data-after="${src(b, b.after)}" data-title="${esc(t)}">${esc(t)}</button>`; }).join('')}</div>
+    <p class="ba-note">${sr ? 'Fotografije su sa naših gradilišta u Švajcarskoj, snimljene tokom radova i posle završetka.' : 'Die Bilder stammen von unseren Baustellen in der Schweiz, aufgenommen während der Arbeiten und nach Abschluss.'}</p>
+  </div>
+  <div class="ba-wrap">${slider}</div>
+</div></section>`;
+};
+
 const bizLd = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: C.name, telephone: C.phone, email: C.email, url: C.domain, image: C.domain + '/img/rueti/3.jpg', logo: C.domain + '/assets/logo.png', areaServed: ['Schweiz', 'Serbien'], };
 const bizLdRS = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: RS.name, alternateName: RS.short, legalName: RS.name, taxID: RS.pib, telephone: C.phone, email: C.email, url: C.domain, logo: C.domain + '/assets/logo.png', foundingDate: '2026-09-21', address: { '@type': 'PostalAddress', streetAddress: RS.street, postalCode: RS.zip, addressLocality: 'Beograd', addressCountry: 'RS' }, areaServed: 'Srbija' };
 
@@ -149,21 +234,12 @@ for (const lang of LANGS) {
     title: sr ? 'Swiss Fassaden | fasade, termoizolacija i malterski radovi | Švajcarska i Srbija' : 'Swiss Fassaden | Fassaden, Aussenwärmedämmung & Verputz | Schweiz und Serbien',
     desc: sr ? 'Swiss Fassaden Systeme GmbH: kompakt fasade, termoizolacija, fasadni malteri i sanacija fasada. Radimo u Švajcarskoj i Srbiji, kancelarija u Beogradu. Besplatna ponuda.' : 'Swiss Fassaden Systeme GmbH: Kompaktfassaden, Aussenwärmedämmung, Fassadenputz und Fassadensanierung in den Kantonen Zürich und St. Gallen. Kostenlose Offerte.',
     body: `
-<section class="hero"><div class="wrap grid">
-  <div>
-    <div class="eyebrow">${u.tagline}</div>
-    <h1>${sr ? 'Fasade koje <em>traju.</em>' : 'Fassaden, die <em>bleiben.</em>'}</h1>
-    <p class="lead">${sr ? 'Swiss Fassaden Systeme GmbH izvodi kompakt fasade, termoizolaciju i malterske radove za novogradnju i renoviranje, od porodičnih kuća do stambenih zgrada i škola.' : 'Die Swiss Fassaden Systeme GmbH realisiert Kompaktfassaden, Aussenwärmedämmungen und Verputzarbeiten im Neubau und in der Sanierung, vom Einfamilienhaus bis zum Mehrfamilienhaus und Schulhaus.'}</p>
-    <p class="lead">${sr ? 'Jedan tim, jasna ponuda i čisto gradilište, od prvog pregleda do gotove fasade.' : 'Ein Team, eine klare Offerte und eine saubere Baustelle, von der ersten Besichtigung bis zur fertigen Fassade.'}</p>
-    <div class="actions"><a class="btn red" href="${R.contact[lang]}#ponuda">${u.quote} →</a><a class="btn ghost" href="${R.refs[lang]}">${u.nav.refs}</a></div>
-  </div>
-  <div class="collage">${img('rueti/3', sr ? 'Gotova fasada stambene zgrade u Rütiju' : 'Fertige Fassade Mehrfamilienhaus Rüti', { eager: true })}${img('birmensdorf/4', sr ? 'Novogradnja u Birmensdorfu' : 'Neubau Birmensdorf', { eager: true })}${img('rapperswil-jona/3', sr ? 'Novogradnja u Rapperswil-Joni' : 'Neubau Rapperswil-Jona', { eager: true })}</div>
-</div></section>
+${FX.cinematicHero ? cineHero(lang) : classicHero(lang)}
 
-<section class="tight" style="padding-top:0"><div class="wrap"><div class="stats">
-  <div><b>${P.length - 1}+</b><span>${sr ? 'referentnih projekata na sajtu' : 'Referenzprojekte auf der Website'}</span></div>
+<section class="tight"${FX.cinematicHero ? '' : ' style="padding-top:0"'}><div class="wrap"><div class="stats">
+  <div><b${FX.cinematicHero ? ` data-count="${P.length - 1}" data-suffix="+"` : ''}>${P.length - 1}+</b><span>${sr ? 'referentnih projekata na sajtu' : 'Referenzprojekte auf der Website'}</span></div>
   <div><b>CH · RS</b><span>${sr ? 'Švajcarska i Srbija' : 'Schweiz und Serbien'}</span></div>
-  <div><b>19</b><span>${sr ? 'godina sopstvene firme u Švajcarskoj' : 'Jahre eigene Firma in der Schweiz'}</span></div>
+  <div><b${FX.cinematicHero ? ' data-count="19"' : ''}>19</b><span>${sr ? 'godina sopstvene firme u Švajcarskoj' : 'Jahre eigene Firma in der Schweiz'}</span></div>
   <div><b>0 CHF</b><span>${sr ? 'pregled i ponuda' : 'Besichtigung und Offerte'}</span></div>
 </div></div></section>
 
@@ -173,12 +249,15 @@ for (const lang of LANGS) {
   <div class="cards">${S.map((s, i) => `<a class="card" href="${R.services[lang]}#${s.id}" style="text-decoration:none">${img(s.img, tx(s.title, lang))}<div class="in"><div class="num">0${i + 1}</div><h3>${esc(tx(s.title, lang))}</h3><p>${esc(tx(s.short, lang))}</p></div></a>`).join('')}</div>
 </div></section>
 
+${FX.layers ? layersBlock(lang) : ''}
+
 <section><div class="wrap">
   <div class="eyebrow">${u.nav.refs}</div>
   <div class="two" style="margin-bottom:44px;align-items:end"><h2>${sr ? 'Naši <em>radovi.</em>' : 'Unsere <em>Arbeiten.</em>'}</h2><p class="lead" style="margin:0">${sr ? 'Sve prikazane reference su objekti koje smo izveli u Švajcarskoj, u kantonima Zürich i St. Gallen.' : 'Alle gezeigten Referenzen sind Objekte, die wir in der Schweiz ausgeführt haben, in den Kantonen Zürich und St. Gallen.'} <a href="${R.refs[lang]}">${u.seeAll}</a></p></div>
   <div class="refs">${['buelach', 'rueti', 'herrliberg', 'rapperswil-jona', 'birmensdorf', 'duebendorf'].map(s => refCard(bySlug[s], lang)).join('')}</div>
 </div></section>
 
+${FX.beforeAfter ? baBlock(lang) : ''}
 ${storyTeaser(lang)}
 ${twoCountries(lang)}
 <section class="darkband"><div class="wrap">
@@ -203,6 +282,7 @@ ${cta(lang)}` });
   <h1>${sr ? 'Naše <em>usluge.</em>' : 'Unsere <em>Leistungen.</em>'}</h1>
   <p class="lead">${sr ? 'Specijalizovani smo za fasade, za novogradnju i za renoviranje. Svaki projekat počinje pregledom na licu mesta i jasnom ponudom.' : 'Wir sind auf Fassaden spezialisiert, im Neubau und in der Sanierung. Jedes Projekt beginnt mit einer Besichtigung vor Ort und einer klaren Offerte.'}</p>
 </div></section>
+${FX.layers ? layersBlock(lang) : ''}
 <section style="padding-top:0"><div class="wrap">
 ${S.map((s, i) => `<div class="svc" id="${s.id}"><div class="pic">${img(s.img, tx(s.title, lang))}</div><div><div class="num" style="color:var(--red);font-weight:600;letter-spacing:.12em;font-size:13px">0${i + 1}</div><h2 style="font-size:clamp(28px,3vw,40px)">${esc(tx(s.title, lang))}</h2><p class="lead">${esc(tx(s.long, lang))}</p><ul>${tx(s.items, lang).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}
 </div></section>
@@ -242,6 +322,7 @@ ${cta(lang)}` });
   <p class="lead">${esc(tx(p.text, lang))}</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
+  ${FX.beforeAfter && D.beforeAfter.some(b => b.slug === p.slug) ? baBlock(lang, p.slug) : ''}
   <div class="facts"><div><span>${u.place}</span><b>${esc(place)}</b></div><div><span>${u.country}</span><b>${sr ? 'Švajcarska' : 'Schweiz'}</b></div><div><span>${u.type}</span><b>${esc(tx(p.type, lang))}</b></div><div><span>${u.work}</span><b>${esc(tx(p.work, lang))}</b></div></div>
   <div class="gallery">${p.imgs.map((n, k) => `<a href="/img/${p.dir}/${n}.jpg">${img(p.slug + '/' + n, `${t}, ${sr ? 'fotografija' : 'Foto'} ${k + 1}`, { eager: k < 2 })}</a>`).join('')}</div>
   <div class="next"><a href="${D.refRoute(prev.slug, lang)}">${u.prev}<br><small style="font-weight:400;color:var(--muted)">${esc(tx(prev.title, lang))}</small></a><a href="${D.refRoute(next.slug, lang)}" style="text-align:right">${u.next}<br><small style="font-weight:400;color:var(--muted)">${esc(tx(next.title, lang))}</small></a></div>
