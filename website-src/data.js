@@ -41,7 +41,7 @@ exports.ui = {
   sr: {
     htmlLang: 'sr-Latn', nav: { home: 'Početna', services: 'Usluge', refs: 'Reference', about: 'O nama', contact: 'Kontakt' },
     quote: 'Zatražite ponudu', area: 'Švajcarska i Srbija', tagline: 'FASADE · MALTER · IZOLACIJA',
-    footerAbout: 'Specijalizovana firma za fasade, termoizolaciju i malterske radove. Radimo u Švajcarskoj i Srbiji, sa kancelarijom u Beogradu.',
+    footerAbout: 'Specijalizovana firma za fasade, termoizolaciju i malterske radove. Radimo u Švajcarskoj, a od 2026. primamo projekte i u Srbiji, sa kancelarijom u Beogradu.',
     fServices: 'Usluge', fCompany: 'Firma', fContact: 'Kontakt', legal: 'Impresum i privatnost', rights: 'Sva prava zadržana.',
     menu: 'Meni', all: 'Sve', back: '← Sve reference', prev: '← Prethodni', next: 'Sledeći →',
     place: 'Lokacija', country: 'Zemlja', type: 'Vrsta objekta', work: 'Izvedeni radovi', photos: 'fotografija', viewRef: 'Pogledaj projekat',
@@ -51,7 +51,7 @@ exports.ui = {
   de: {
     htmlLang: 'de-CH', nav: { home: 'Start', services: 'Leistungen', refs: 'Referenzen', about: 'Über uns', contact: 'Kontakt' },
     quote: 'Offerte anfragen', area: 'Schweiz und Serbien', tagline: 'FASSADEN · PUTZ · DÄMMUNG',
-    footerAbout: 'Ihr Fachbetrieb für Fassaden, Aussenwärmedämmung und Verputzarbeiten. Tätig in der Schweiz und in Serbien, mit Büro in Belgrad.',
+    footerAbout: 'Ihr Fachbetrieb für Fassaden, Aussenwärmedämmung und Verputzarbeiten. Tätig in der Schweiz, seit 2026 auch mit Büro in Belgrad für Aufträge in Serbien.',
     fServices: 'Leistungen', fCompany: 'Firma', fContact: 'Kontakt', legal: 'Impressum & Datenschutz', rights: 'Alle Rechte vorbehalten.',
     menu: 'Menü', all: 'Alle', back: '← Alle Referenzen', prev: '← Vorheriges', next: 'Nächstes →',
     place: 'Ort', country: 'Land', type: 'Objekt', work: 'Ausgeführte Arbeiten', photos: 'Fotos', viewRef: 'Projekt ansehen',
@@ -169,14 +169,14 @@ exports.steps = {
 };
 
 exports.faq = {
-  sr: [['Zašto su sve reference iz Švajcarske?', 'Zato što smo ove objekte izveli u Švajcarskoj, gde Swiss Fassaden Systeme GmbH radi, u kantonima Zürich i St. Gallen. Od 2026. godine u Srbiji radimo preko firme Swiss Fassade d.o.o. Beograd i isti tim i iste standarde nudimo klijentima u Srbiji.'],
-       ['Gde radite?', 'U Švajcarskoj (pre svega kantoni Zürich i St. Gallen) i u Srbiji, sa kancelarijom u Beogradu. Za konkretnu lokaciju nas slobodno pitajte.'],
+  sr: [['Zašto su sve reference iz Švajcarske?', 'Zato što smo ove objekte izveli u Švajcarskoj, gde Swiss Fassaden Systeme GmbH radi, u kantonima Zürich i St. Gallen. U Srbiji smo tek počeli: firmu Swiss Fassade d.o.o. Beograd osnovali smo 2026. i sada primamo prve projekte. Isti tim i iste standarde nudimo klijentima u Srbiji.'],
+       ['Gde radite?', 'Do sada u Švajcarskoj, pre svega u kantonima Zürich i St. Gallen. Od 2026. imamo kancelariju u Beogradu i primamo projekte u Srbiji. Za konkretnu lokaciju nas slobodno pitajte.'],
        ['Da li su pregled i ponuda besplatni?', 'Da. Dolazimo na objekat, procenjujemo radove i šaljemo vam ponudu bez ikakve obaveze.'],
        ['Šta je kompakt fasada?', 'To je sistem termoizolacije kod kojeg se izolacione ploče lepe na zid, prekrivaju armirajućim slojem sa mrežicom i završnim malterom. Smanjuje gubitak toplote i štiti zid od vremenskih uslova.'],
        ['Koliko traju radovi na fasadi?', 'Zavisi od veličine objekta, sistema i vremena. Kod porodične kuće to su obično nekoliko nedelja, a tačan rok upisujemo u ponudu.'],
        ['Da li radite i na starim kućama?', 'Da. Saniramo pukotine, menjamo dotrajali malter i radimo naknadnu termoizolaciju postojećih objekata.'],
        ['Kako najbrže dobijam ponudu?', 'Pošaljite nam nekoliko fotografija fasade i približnu veličinu objekta preko WhatsApp-a ili e-maila, ili popunite formular na stranici Kontakt.']],
-  de: [['In welchen Regionen sind Sie tätig?', 'Vor allem in den Kantonen Zürich und St. Gallen, zum Beispiel in Bülach, Dübendorf, Birmensdorf, Rüti, Herrliberg und Rapperswil-Jona. Seit 2026 sind wir zudem in Serbien tätig, über die Swiss Fassade d.o.o. mit Sitz in Belgrad.'],
+  de: [['In welchen Regionen sind Sie tätig?', 'Vor allem in den Kantonen Zürich und St. Gallen, zum Beispiel in Bülach, Dübendorf, Birmensdorf, Rüti, Herrliberg und Rapperswil-Jona. Seit 2026 nehmen wir über die Swiss Fassade d.o.o. mit Sitz in Belgrad auch die ersten Aufträge in Serbien an.'],
        ['Sind Besichtigung und Offerte kostenlos?', 'Ja. Wir besichtigen Ihr Objekt, schätzen den Aufwand ein und senden Ihnen eine unverbindliche Offerte.'],
        ['Was ist eine Kompaktfassade?', 'Ein Wärmedämm-Verbundsystem: Dämmplatten werden auf das Mauerwerk geklebt, mit einer Armierung aus Gewebe und einem Deckputz versehen. Es reduziert Wärmeverluste und schützt die Wand vor der Witterung.'],
        ['Wie lange dauern Fassadenarbeiten?', 'Das hängt von Grösse, System und Wetter ab. Bei einem Einfamilienhaus sind es meist einige Wochen. Den genauen Termin halten wir in der Offerte fest.'],
@@ -239,4 +239,8 @@ exports.features = {
   cinematicHero: false,  // photo inside the headline + full-screen photo with "19"
   beforeAfter: false,    // before / after slider (home + 3 project pages)
   reveal: false,         // cards fade in while scrolling
+  buildHero: true,       // home opening: the house gets its facade while scrolling
+  thermal: true,         // thermal camera (services)
+  picker: true,          // plaster structure and colour picker (services)
+  route: true,           // Zurich to Belgrade map (about)
 };

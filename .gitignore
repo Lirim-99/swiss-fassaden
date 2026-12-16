@@ -5,3 +5,6 @@
 !/.github/
 !/.gitignore
 !/README.md
+
+# Local concept page, never published
+/website/lab/
