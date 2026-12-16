@@ -302,7 +302,7 @@ ${cta(lang)}` });
   <h1>${sr ? 'Naše <em>reference.</em>' : 'Unsere <em>Referenzen.</em>'}</h1>
   <p class="lead">${sr ? 'Novogradnje, renoviranja i javni objekti: pogledajte fotografije sa naših gradilišta.' : 'Neubauten, Umbauten und öffentliche Bauten: Bilder direkt von unseren Baustellen.'}</p>
   ${refNote(lang)}
-</div>${FXB.refsArt(lang, P.slice(0, 5).map(p => ({ href: D.refRoute(p.slug, lang), dir: p.dir, n: p.imgs[0], title: tx(p.title, lang), place: tx(p.place, lang) })))}</div></section>
+</div>${FXB.refsArt(lang, P.slice(0, 5).map(p => ({ href: D.refRoute(p.slug, lang), dir: p.dir, n: p.imgs[0], title: tx(p.title, lang), place: tx(p.place, lang), cat: u.cats[p.cat] })))}</div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="filters"><button class="on" data-f="all">${u.all}</button>${cats.map(c => `<button data-f="${c}">${u.cats[c]}</button>`).join('')}</div>
   <div class="refs">${P.map(p => refCard(p, lang)).join('')}</div>

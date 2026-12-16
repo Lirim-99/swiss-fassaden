@@ -505,3 +505,16 @@
   var wait = document.documentElement.classList.contains('pt-in') ? 380 : 60;
   setTimeout(function () { requestAnimationFrame(go); }, wait);
 })();
+
+// references accordion: hover or focus opens a strip; on touch the first tap opens it
+(function () {
+  document.querySelectorAll('[data-acc]').forEach(function (box) {
+    var items = box.querySelectorAll('a');
+    function open(a) { items.forEach(function (x) { x.classList.toggle('on', x === a); }); }
+    items.forEach(function (a) {
+      a.addEventListener('mouseenter', function () { open(a); });
+      a.addEventListener('focus', function () { open(a); });
+      a.addEventListener('click', function (e) { if (!a.classList.contains('on')) { e.preventDefault(); open(a); } });
+    });
+  });
+})();

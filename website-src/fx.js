@@ -291,10 +291,10 @@ exports.servicesArt = function (lang, services) {
   </svg><p class="ph-cap">${sr ? 'Kliknite na broj da vidite uslugu' : 'Klicken Sie auf eine Zahl, um die Leistung zu sehen'}</p></div>`;
 };
 
-// Reference: real project photos that fan out like a deck of cards
+// Reference: photo accordion, one project open, the others as slim strips
 exports.refsArt = function (lang, cards) {
-  const pos = [[-96, -12], [-48, -6], [0, 0], [48, 6], [96, 12]];
-  return `<div class="ph-art ph-fan">${cards.map((c, i) => `<a href="${c.href}" style="--x:${pos[i][0]}px;--r:${pos[i][1]}deg;--i:${i}" aria-label="${esc(c.title)}"><img src="/img/${c.dir}/${c.n}-sm.jpg" alt="${esc(c.title)}" width="720" height="540" fetchpriority="${i === 2 ? 'high' : 'low'}"><span>${esc(c.place)}</span></a>`).join('')}</div>`;
+  const sr = lang === 'sr';
+  return `<div class="ph-art ph-acc" data-acc>${cards.map((c, i) => `<a href="${c.href}" class="${i === 0 ? 'on' : ''}" style="--i:${i}"><img src="/img/${c.dir}/${c.n}-sm.jpg" srcset="/img/${c.dir}/${c.n}-sm.jpg 720w, /img/${c.dir}/${c.n}.jpg 1600w" sizes="(max-width:900px) 100vw, 45vw" alt="${esc(c.title)}"${i === 0 ? ' fetchpriority="high"' : ''}><i>${esc(c.place)}</i><div class="ph-acc-in"><small>${esc(c.cat)}</small><b>${esc(c.title)}</b><span>${sr ? 'Pogledajte projekat' : 'Projekt ansehen'} →</span></div></a>`).join('')}</div>`;
 };
 
 // Kontakt: a letter flies to the house and the light goes on
