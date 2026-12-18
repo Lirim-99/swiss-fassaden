@@ -434,5 +434,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap
   fs.mkdirSync(path.join(OUT, 'img/hero'), { recursive: true });
   for (const ref of FXB.heroUsed) { const [dir, n] = ref.split('/');
     const orig = SRC[dir] && path.join(__dirname, '..', SRC[dir], n + '.jpg');
-    fs.copyFileSync(orig && fs.existsSync(orig) ? orig : path.join(OUT, 'img', dir, n + '.jpg'), path.join(OUT, 'img/hero', dir + '-' + n + '.jpg')); } }
+    const dest = path.join(OUT, 'img/hero', dir + '-' + n + '.jpg');
+    if (orig && fs.existsSync(orig)) fs.copyFileSync(orig, dest);          // local build: take the original
+    else if (!fs.existsSync(dest)) fs.copyFileSync(path.join(OUT, 'img', dir, n + '.jpg'), dest); } } // online build: keep the committed original
 console.log(`built ${count} pages + 404, sitemap, robots, favicon`);
