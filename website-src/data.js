@@ -10,9 +10,6 @@ exports.company = {
   wa: '41795121984',
   email: 'info@swiss-fassaden.ch',
   domain: 'https://www.swiss-fassaden.ch',
-  address: '[Strasse Nr., PLZ Ort]',
-  uid: 'CHE-[xxx.xxx.xxx]',
-  manager: '[Vorname Nachname]',
 };
 
 // Serbian company (APR registration of 25.09.2026)
@@ -99,13 +96,13 @@ exports.projects = [
     text: { sr: 'Završena fasada višeporodične zgrade u Rütiju: ujednačena bela površina, oštre ivice i čisti spojevi sa balkonima i limarijom.',
             de: 'Fertige Fassade eines Mehrfamilienhauses in Rüti: gleichmässige weisse Fläche, scharfe Kanten und saubere Anschlüsse an Balkone und Spenglerarbeiten.' } },
   { slug: 'einfamilienhaus', dir: 'neubau-1', cat: 'new', imgs: [5,6,7,8,9,1,2,3,4], cover: 5,
-    title: { sr: 'Porodična kuća, novogradnja', de: 'Neubau Einfamilienhaus' }, place: '[Ort]',
+    title: { sr: 'Porodična kuća, novogradnja', de: 'Neubau Einfamilienhaus' }, place: { sr: 'Švajcarska', de: 'Schweiz' },
     type: { sr: 'Porodična kuća', de: 'Einfamilienhaus' },
     work: { sr: 'Fasada od izolacije do završnog sloja', de: 'Fassade von der Dämmung bis zum Deckputz' },
     text: { sr: 'Porodična kuća sa toplim, peščanim tonom fasade. Fotografije prate radove od skele i izolacije do gotove fasade.',
             de: 'Einfamilienhaus mit warmem, sandfarbenem Fassadenton. Die Bilder begleiten die Arbeiten vom Gerüst und der Dämmung bis zur fertigen Fassade.' } },
   { slug: 'neubau-wohnhaus', dir: 'neubau-2', cat: 'new', imgs: [1,2,3,4,5,6,7], cover: 1,
-    title: { sr: 'Stambena kuća, novogradnja', de: 'Neubau Wohnhaus' }, place: '[Ort]',
+    title: { sr: 'Stambena kuća, novogradnja', de: 'Neubau Wohnhaus' }, place: { sr: 'Švajcarska', de: 'Schweiz' },
     type: { sr: 'Stambena kuća', de: 'Wohnhaus' },
     work: { sr: 'Fasadni radovi na novogradnji', de: 'Fassadenarbeiten im Neubau' },
     text: { sr: 'Moderna kuća kubične forme. Fasada je izvedena u fazama, uz skelu oko celog objekta, do potpuno gotove bele površine.',

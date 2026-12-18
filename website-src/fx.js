@@ -1,5 +1,9 @@
 // Animated blocks: house gets a facade (home opening), thermal camera, plaster picker, two-countries map.
 // Markup only; the behaviour lives in website/assets/site.js, the styles in website/assets/site.css.
+// opening photos use the original, uncompressed file (copied to /img/hero/ by the build)
+const heroUsed = new Set();
+const heroImg = (dir, n) => { heroUsed.add(dir + '/' + n); return `/img/hero/${dir}-${n}.jpg`; };
+exports.heroUsed = heroUsed;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (lang, sr, de) => (lang === 'sr' ? sr : de);
 
@@ -31,10 +35,9 @@ exports.buildHero = (lang, { tagline, quote, refs, contact, refsHref }) => {
   return `<section class="bh" data-build data-steps="${esc(JSON.stringify(steps))}" data-notes="${esc(JSON.stringify(notes))}" data-real="${esc(real)}">
  <div class="bh-sticky"><div class="wrap bh-grid">
   <div class="bh-text">
-    <div class="eyebrow">${tagline}</div>
-    <h1>${T(lang, 'Fasade koje <em>traju.</em>', 'Fassaden, die <em>bleiben.</em>')}</h1>
-    <p class="lead">${T(lang, 'Kompakt fasade, termoizolacija i malteri za kuće i zgrade. Već 19 godina radimo u Švajcarskoj, a od 2026. primamo i projekte u Srbiji.', 'Kompaktfassaden, Wärmedämmung und Verputz für Häuser und Wohnbauten. Seit 19 Jahren in der Schweiz, seit 2026 nehmen wir auch Aufträge in Serbien an.')}</p>
-    <div class="actions"><a class="btn red" href="${contact}#ponuda">${quote} →</a><a class="btn ghost" href="${refsHref}">${refs}</a></div>
+    <div class="eyebrow">${T(lang, 'Korak po korak', 'Schritt für Schritt')}</div>
+    <h2>${T(lang, 'Od zida do <em>gotove fasade.</em>', 'Von der Wand zur <em>fertigen Fassade.</em>')}</h2>
+    <p class="lead">${T(lang, 'Svih sedam koraka, od nosivog zida do završne boje. Kliknite na tačku da vidite neki korak.', 'Alle sieben Schritte, von der Wand bis zur Farbe. Klicken Sie auf einen Punkt, um einen Schritt zu sehen.')}</p>
     <div class="bh-now" aria-live="polite">
       <div class="bh-row"><span class="bh-num">01 / 0${steps.length}</span><b class="bh-name">${steps[0]}</b></div>
       <p class="bh-note">${notes[0]}</p>
@@ -320,4 +323,47 @@ exports.contactArt = function (lang) {
 // Project pages: cover photo revealed with a wipe and a slow zoom
 exports.coverArt = function (dir, n, alt) {
   return `<div class="ph-art ph-cover"><img src="/img/${dir}/${n}.jpg" alt="${esc(alt)}" fetchpriority="high"></div>`;
+};
+
+// ===== home opening in the Granor style: full photo, big title, glass card =====
+exports.granorHero = function (lang, { quote, contact, refsHref }) {
+  const sr = lang === 'sr';
+  const why = sr ? ['19 godina iskustva', 'Objekti u Zürichu i St. Gallenu', 'Od 2026. i kancelarija u Beogradu']
+                 : ['19 Jahre Erfahrung', 'Objekte in Zürich und St. Gallen', 'Seit 2026 auch Büro in Belgrad'];
+  return `<section class="gh" data-gh>
+  <div class="gh-bg"><img src="${heroImg('herrliberg', 1)}" srcset="/img/herrliberg/1-sm.jpg 720w, ${heroImg('herrliberg', 1)} 1600w" sizes="100vw" alt="${sr ? 'Škola u Herrlibergu, naša fasada' : 'Schulhaus Herrliberg, unsere Fassade'}" fetchpriority="high"></div>
+  <div class="gh-wash"></div>
+  <div class="wrap gh-in">
+    <div class="gh-main">
+      <div class="gh-badge"><i></i>${sr ? 'Švajcarska · od 2007' : 'Schweiz · seit 2007'}</div>
+      <div class="gh-mask"><h1>Swiss Fassaden</h1></div>
+      <div class="gh-mask"><p class="gh-sub">${sr ? 'Fasade · Malter · Izolacija' : 'Fassaden · Putz · Dämmung'}</p></div>
+      <p class="gh-lead">${sr ? 'Kompakt fasade, termoizolacija i malteri za kuće i zgrade. Švajcarski kvalitet, od prvog pregleda do poslednjeg sloja boje.' : 'Kompaktfassaden, Wärmedämmung und Verputz für Häuser und Wohnbauten. Schweizer Qualität, von der ersten Besichtigung bis zum letzten Farbanstrich.'}</p>
+      <div class="gh-actions"><a class="btn light" href="${contact}#ponuda">${quote} <span>→</span></a><a class="btn ghostlight" href="${refsHref}">${sr ? 'Pogledajte reference' : 'Referenzen ansehen'} <span>→</span></a></div>
+    </div>
+    <aside class="gh-card">
+      <p>${sr ? 'Zašto Swiss Fassaden' : 'Warum Swiss Fassaden'}</p>
+      <ul>${why.map((w, i) => `<li><span>0${i + 1}</span>${w}</li>`).join('')}</ul>
+    </aside>
+  </div>
+  <div class="gh-scroll" aria-hidden="true">Scroll<i></i></div>
+</section>`;
+};
+
+// ===== inner page opening in the Granor style =====
+exports.pageHero = function ({ eyebrow, title, lead, img, alt, actions = '', extra = '', back }) {
+  const [dir, n] = img.split('/');
+  return `<section class="gh gp" data-gh>
+  <div class="gh-bg"><img src="${heroImg(dir, n)}" srcset="/img/${dir}/${n}-sm.jpg 720w, ${heroImg(dir, n)} 1600w" sizes="100vw" alt="${esc(alt)}" fetchpriority="high"></div>
+  <div class="gh-wash"></div>
+  <div class="wrap gh-in"><div class="gh-main">
+    ${back ? `<a class="gp-back" href="${back.href}">${back.text}</a>` : ''}
+    <p class="gp-brand">Swiss Fassaden</p>
+    <p class="gp-eye">${eyebrow}</p>
+    <div class="gh-mask"><h1>${title}</h1></div>
+    <p class="gh-lead">${lead}</p>
+    ${actions ? `<div class="gh-actions">${actions}</div>` : ''}
+  </div>${extra}</div>
+  <div class="gh-scroll" aria-hidden="true">Scroll<i></i></div>
+</section>`;
 };

@@ -1,3 +1,22 @@
+
+// plays an animation by itself while its block is on screen; holds at the end, then starts again
+window.SFPlay = function (el, dur, render, hold) {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p = 0, last = null, visible = false, holdT = 0;
+  if (reduce) { render(1); return { jump: function (x) { render(x); } }; }
+  render(0);
+  function tick(t) {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) { last = null; return; }
+    var dt = last === null ? 0 : Math.min(100, t - last); last = t;
+    if (p < 1) { p = Math.min(1, p + dt / dur); render(p); }
+    else if ((holdT += dt) > (hold || 4000)) { holdT = 0; p = 0; render(0); }
+  }
+  requestAnimationFrame(tick);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .35 }).observe(el);
+  else visible = true;
+  return { jump: function (x) { p = x; holdT = 0; render(p); } };
+};
 (function () {
   // mobile menu
   var b = document.querySelector('.burger'), n = document.querySelector('nav.main');
@@ -158,7 +177,7 @@
 // ===== scroll-driven effects: cinematic hero, facade layers =====
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = [].slice.call(document.querySelectorAll('[data-scroll]'));
+  var els = [].slice.call(document.querySelectorAll('[data-scroll]:not([data-layers])'));
   function progress(el) {
     var r = el.getBoundingClientRect(), vh = window.innerHeight, span = r.height - vh;
     if (span <= 0) return 1;
@@ -276,7 +295,10 @@
     var num = q('.bh-num', build), name = q('.bh-name', build), note = q('.bh-note', build), hint = q('.bh-hint', build), ticks = build.querySelectorAll('.bh-bar s');
     var cuts = [0, .13, .22, .44, .55, .71, .85], last = -1;
     function draw(p) {
-      build.style.setProperty('--p', p.toFixed(3));
+      // the red line reaches each dot exactly when that step starts
+      var bi = 0; while (bi < cuts.length - 1 && p >= cuts[bi + 1]) bi++;
+      var bp = bi >= cuts.length - 1 ? 1 : (bi + (p - cuts[bi]) / (cuts[bi + 1] - cuts[bi])) / (cuts.length - 1);
+      build.style.setProperty('--p', Math.min(1, bp).toFixed(4));
       var w = ease(seg(p, 0, .12));
       E.riseRect.setAttribute('y', 520 - 360 * w); E.riseRect.setAttribute('height', 360 * w);
       E.roof.setAttribute('opacity', seg(p, .1, .13));
@@ -313,22 +335,21 @@
         ticks.forEach(function (t, i) { t.style.background = i <= s ? 'var(--red)' : ''; });
       }
     }
-    // only scrolling moves it: it starts at step 1 with the wall standing, scroll builds the rest
-    var START = .12;
-    function span() { return build.offsetHeight - innerHeight + 76; }
-    function scrollP() { var r = build.getBoundingClientRect(), s = span(); return s <= 0 ? 1 : clamp(-r.top / s); }
-    function frame() { draw(reduce ? 1 : START + scrollP() * (1 - START)); }
-    var ticking = false;
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
-    addEventListener('resize', frame);
-    frame();
-    // the step dots are clickable: scroll to that step
+    // plays by itself when it comes into view; the step dots jump to a step
+    // keep the text box as tall as its longest step, so the page does not jump when it changes
+    function fitText() {
+      [[name, steps], [note, notes]].forEach(function (pair) {
+        var el = pair[0], keep = el.textContent; el.style.minHeight = '0'; var h = 0;
+        pair[1].forEach(function (t) { el.textContent = t; h = Math.max(h, el.offsetHeight); });
+        el.textContent = keep; el.style.minHeight = h + 'px';
+      });
+    }
+    fitText(); addEventListener('resize', fitText);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+    var player = SFPlay(build, 15000, function (x) { draw(x); }, 4500);
     ticks.forEach(function (tk, i) {
       tk.setAttribute('role', 'button'); tk.setAttribute('tabindex', '0'); tk.setAttribute('aria-label', steps[i]);
-      function jump() {
-        var target = clamp((cuts[i] + .02 - START) / (1 - START));
-        scrollTo({ top: build.getBoundingClientRect().top + scrollY + span() * target, behavior: reduce ? 'auto' : 'smooth' });
-      }
+      function jump() { player.jump(Math.min(1, cuts[i] + .01)); }
       tk.addEventListener('click', jump);
       tk.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jump(); } });
     });
@@ -502,8 +523,13 @@
     requestAnimationFrame(step);
   }
   function go() { hero.classList.add('go'); setTimeout(flyMail, 500); }
-  var wait = document.documentElement.classList.contains('pt-in') ? 380 : 60;
-  setTimeout(function () { requestAnimationFrame(go); }, wait);
+  // start when the block comes into view (it now sits below the photo opening)
+  function start() {
+    if (!('IntersectionObserver' in window)) return go();
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .25 });
+    io.observe(hero);
+  }
+  setTimeout(start, document.documentElement.classList.contains('pt-in') ? 380 : 60);
 })();
 
 // references accordion: hover or focus opens a strip; on touch the first tap opens it
@@ -516,5 +542,42 @@
       a.addEventListener('focus', function () { open(a); });
       a.addEventListener('click', function (e) { if (!a.classList.contains('on')) { e.preventDefault(); open(a); } });
     });
+  });
+})();
+
+// home opening: photo drifts on scroll, header turns solid after the photo
+(function () {
+  var gh = document.querySelector('[data-gh]'); if (!gh) return;
+  var head = document.querySelector('header.site'), bg = gh.querySelector('.gh-bg'), inner = gh.querySelector('.gh-in');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ticking = false;
+  function frame() {
+    ticking = false;
+    var y = scrollY, h = gh.offsetHeight;
+    head.classList.toggle('solid', y > h - 90);
+    if (reduce || y > h) return;
+    bg.style.transform = 'translateY(' + (y * .27) + 'px)';
+    inner.style.transform = 'translateY(' + (y * .12) + 'px)';
+    inner.style.opacity = Math.max(.15, 1 - y / (h * .75));
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+})();
+
+// facade anatomy: plays by itself in view; click a layer in the list to see it
+(function () {
+  var el = document.querySelector('[data-layers]'); if (!el) return;
+  var n = +el.getAttribute('data-layers'), layers = el.querySelectorAll('.layer'), items = el.querySelectorAll('.layer-list li');
+  function render(p) {
+    var e = Math.min(1, p / .2), k = p < .2 ? -1 : Math.min(n - 1, Math.floor((p - .2) / .8 * n));
+    el.style.setProperty('--e', e.toFixed(3));
+    layers.forEach(function (l, i) { l.classList.toggle('on', i === k); });
+    items.forEach(function (li, i) { li.classList.toggle('on', i === k || (k < 0 && i === 0)); li.classList.toggle('done', i < k); });
+  }
+  var player = SFPlay(el, 2200 * n + 1500, render, 5000);
+  items.forEach(function (li, i) {
+    li.style.cursor = 'pointer'; li.setAttribute('tabindex', '0');
+    function jump() { player.jump(.2 + (i + .05) / n * .8); }
+    li.addEventListener('click', jump);
+    li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jump(); } });
   });
 })();
